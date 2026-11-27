@@ -1,0 +1,6 @@
+{
+  "description": "Code changes in the top-level wiring layer of a project deliberately split into independent building blocks.",
+  "instructions": "A set of code changes — committed, uncommitted, or both — read as a diff against a stated base, in a codebase that is the top-level wiring layer of a project deliberately split into independent building blocks. Each block stands alone and could be lifted into another project; this codebase's only job is to connect them into a working thing. Its code is wiring: constructing blocks, configuring them, and handing them to each other. A single condition on what a block returns, or a loop over a collection it hands back, is tolerable but should be rare — most of the file should be plumbing. Anything that transforms data, encodes a domain rule, re-does what a block already does, or reaches beneath a block's interface belongs in a block, not here, and the fact that this codebase is where it is currently needed does not make it belong here.",
+  "approvalGuidance": "Where the work is wiring, approve what you would approve in any shipped code. Code that is not wiring is a defect here whatever its quality, so withhold approval until it moves or the placement is consciously settled.",
+  "reviewers": ["code", "hardening", "high-level-only"]
+}

@@ -1,0 +1,102 @@
+{
+  "agentic": [
+    "agent-file-reviewer",
+    "context-creep",
+    "devils-advocate"
+  ],
+  "changes+agentic": [
+    "agent-file-reviewer",
+    "architecture-devils-advocate",
+    "architecture-guardian",
+    "boy-scout",
+    "code-layout",
+    "code-reviewer",
+    "comments",
+    "comprehension-gap",
+    "context-creep",
+    "devils-advocate",
+    "integration-checker",
+    "performance-reviewer",
+    "prose-matches-source",
+    "reads-as-a-story",
+    "reinvented-wheel",
+    "test-advocate"
+  ],
+  "tooling-changes+agentic": [
+    "agent-file-reviewer",
+    "architecture-guardian",
+    "boy-scout",
+    "code-layout",
+    "code-reviewer",
+    "comments",
+    "comprehension-gap",
+    "context-creep",
+    "integration-checker",
+    "prose-matches-source",
+    "reads-as-a-story",
+    "reinvented-wheel",
+    "test-advocate"
+  ],
+  "changes": [
+    "architecture-devils-advocate",
+    "architecture-guardian",
+    "boy-scout",
+    "code-layout",
+    "code-reviewer",
+    "comments",
+    "comprehension-gap",
+    "devils-advocate",
+    "integration-checker",
+    "performance-reviewer",
+    "prose-matches-source",
+    "reads-as-a-story",
+    "reinvented-wheel",
+    "test-advocate"
+  ],
+  "tooling-changes": [
+    "architecture-guardian",
+    "boy-scout",
+    "code-layout",
+    "code-reviewer",
+    "comments",
+    "comprehension-gap",
+    "integration-checker",
+    "prose-matches-source",
+    "reads-as-a-story",
+    "reinvented-wheel",
+    "test-advocate"
+  ],
+  "documentation": [
+    "devils-advocate",
+    "follow-the-docs",
+    "prose-matches-source"
+  ],
+  "wiring-changes": [
+    "architecture-devils-advocate",
+    "architecture-guardian",
+    "boy-scout",
+    "code-layout",
+    "code-reviewer",
+    "comments",
+    "comprehension-gap",
+    "devils-advocate",
+    "high-level-only",
+    "integration-checker",
+    "performance-reviewer",
+    "prose-matches-source",
+    "reads-as-a-story",
+    "reinvented-wheel",
+    "test-advocate"
+  ],
+  "plan": [
+    "architecture-devils-advocate",
+    "architecture-guardian",
+    "devils-advocate",
+    "plan-hygiene",
+    "reinvented-wheel",
+    "test-advocate"
+  ],
+  "plan@planning-only": [
+    "plan-hygiene"
+  ]
+}

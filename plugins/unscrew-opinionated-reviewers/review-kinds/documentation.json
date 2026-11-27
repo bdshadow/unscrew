@@ -1,0 +1,5 @@
+{
+  "description": "Changes where everything that changed is human-facing documentation: guides, READMEs, reference pages, changelogs. A change that also touches code is `changes` instead.",
+  "instructions": "A set of changes — committed, uncommitted, or both — read as a diff against a stated base. What changed is human-facing documentation: guides, READMEs, reference pages, changelogs.",
+  "reviewers": ["devils-advocate", "follow-the-docs", "prose-matches-source"]
+}

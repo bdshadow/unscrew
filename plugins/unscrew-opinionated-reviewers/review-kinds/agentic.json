@@ -1,0 +1,5 @@
+{
+  "description": "Changes where everything that changed is agent-facing: rules, CLAUDE.md / AGENTS.md, skills, agent and reviewer specs, memories, slash commands, hook prompts. A change that also touches code or scripts is `changes` or `tooling-changes` with `--include agentic` instead.",
+  "instructions": "A set of changes — committed, uncommitted, or both — read as a diff against a stated base. What changed is agent-facing: rules, CLAUDE.md / AGENTS.md, skills and their reference files, subagent and reviewer specs, review kinds, memories, slash commands, hook prompt text.",
+  "reviewers": ["agentic", "devils-advocate"]
+}

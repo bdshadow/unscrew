@@ -1,0 +1,5 @@
+{
+  "description": "Code changes, committed or uncommitted, reviewed as a diff against a base.",
+  "instructions": "A set of code changes — committed, uncommitted, or both — read as a diff against a stated base.",
+  "reviewers": ["code", "hardening"]
+}

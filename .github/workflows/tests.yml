@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # style.mjs owns both pinned versions; asking it for them keeps this step from drifting off the
+      # pin the check itself uses. npx fetches prettier on demand, so only ruff needs installing.
+      - name: Formatting tools
+        run: pip install "$(node plugins/unscrew/workflow/style.mjs --tools | tr ' ' '\n' | grep '^ruff==')"
+
+      # --strict, unlike the in-suite case: here a tool that cannot run is a failure, not a skip,
+      # because a formatting gate nobody notices was skipped is not a gate.
+      - name: Formatting
+        run: node plugins/unscrew/workflow/style.mjs --strict
+
+      - name: Workflow suite
+        run: node plugins/unscrew/workflow/verify.mjs
+
+      - name: Packaging, build and style tests
+        run: for t in tests/*-test.sh; do bash "$t" || exit 1; done
+
+      # The suite must leave the checkout exactly as it found it — every test writes to its own
+      # temp dir. A dirty tree here means one of them escaped into the repo.
+      - name: Working tree untouched by the suite
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Tests modified the working tree:" >&2
+            git status --porcelain >&2
+            exit 1
+          fi

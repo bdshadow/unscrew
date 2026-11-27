@@ -1,0 +1,17 @@
+{
+  "name": "unscrew",
+  "description": "The unscrew review system. Define a target and unscrew iteratively improves it, with reviewers from reviewer plugins or your own .claude.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "Tolgee",
+    "url": "https://tolgee.io"
+  },
+  "homepage": "https://github.com/tolgee/unscrew",
+  "repository": "https://github.com/tolgee/unscrew",
+  "license": "Apache-2.0",
+  "keywords": [
+    "review",
+    "quality",
+    "workflow"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"export UNSCREW_PLUGIN_ROOTS=\\\"\\${UNSCREW_PLUGIN_ROOTS:+\\$UNSCREW_PLUGIN_ROOTS:}${CLAUDE_PLUGIN_ROOT}\\\"\" >> \"$CLAUDE_ENV_FILE\""
+          }
+        ]
+      }
+    ]
+  }
+}

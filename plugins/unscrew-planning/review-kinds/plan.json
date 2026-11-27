@@ -1,0 +1,6 @@
+{
+  "description": "An implementation plan or spec that a human reads and approves before it is built.",
+  "instructions": "An implementation spec that a human has to read and approve, so its length is a hard constraint, not a tradeoff.",
+  "approvalGuidance": "Withhold approval only when a competent implementer would build the wrong thing, miss a real risk, or be unable to proceed without it. Wanting the plan to be more complete, more explicit, or more self-justifying is not grounds to block it.",
+  "reviewers": ["plan"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "unscrew-opinionated-reviewers",
+  "description": "Opinionated reviewers for code, architecture, documentation and agent files, for the unscrew review system.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "Tolgee",
+    "url": "https://tolgee.io"
+  },
+  "homepage": "https://github.com/tolgee/unscrew",
+  "repository": "https://github.com/tolgee/unscrew",
+  "license": "Apache-2.0",
+  "keywords": [
+    "review",
+    "quality",
+    "reviewers"
+  ]
+}
