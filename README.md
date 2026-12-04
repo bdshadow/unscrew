@@ -4,7 +4,7 @@
 
 <h1 align="center">unscrew</h1>
 
-<p align="center"><b>Define a target. unscrew iteratively improves it.</b></p>
+<p align="center"><b>Rules get ignored. Reviewers don't.</b></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0" /></a>
@@ -13,12 +13,31 @@
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome" />
 </p>
 
-unscrew is an iterative review system for [Claude Code](https://claude.com/claude-code). Point it at
-a code change, a plan, documentation or any other work your agent produced, and a team of reviewers
-goes over it, each from its own angle. Your agent fixes what they find and they look again, until
-every reviewer approves.
+Instead of adding another rule to `CLAUDE.md`, write a reviewer: an agent that checks finished work
+for one thing and sends it back until it's right.
 
-We built it at [Tolgee](https://tolgee.io) and use it every day.
+Built at [Tolgee](https://tolgee.io) for [Claude Code](https://claude.com/claude-code). We use it
+every day.
+
+## Why reviewers
+
+You've seen it happen. The rule is right there in `CLAUDE.md`, and the agent ignores it anyway. It
+read the rule at the start, then got busy with the task.
+
+A reviewer doesn't get busy. It looks at the finished work with that one concern in mind. That also
+frees your rules: the detail and edge cases live in the reviewer, not in every session, and fuzzy
+things like "only necessary comments" become something you can actually hold your agent to.
+
+Our [`comments` reviewer](plugins/unscrew-opinionated-reviewers/reviewers/comments.md) is a good
+example. The rule is one sentence; the reviewer knows the rest.
+
+## Turning rules into reviewers
+
+A simple rule just needs a rename: `no-else.md` becomes `no-else.reviewable.md`. Your agent still
+follows it, and now every review checks it.
+
+For anything that takes judgement, keep a one-line rule and put the detail in a reviewer.
+`/unscrew:create-reviewer` writes it with you.
 
 ## Quick start
 
@@ -41,12 +60,10 @@ Restart Claude Code, make a change, and run:
 > `/reload-plugins` is not enough. Reviewer plugins register with unscrew when a session starts, so
 > a session that was already running does not see them.
 
-## How it works
+## How a review runs
 
-1. **Define a target.** Say what to review.
-2. **unscrew reviews it.** Each reviewer reports what it found.
-3. **The findings get fixed.** Your agent addresses each finding.
-4. **Repeat.** The reviewers look again. The review finishes when every reviewer approves.
+Say what to review: a change, a plan, docs. Each reviewer reports what it found, your agent fixes
+it or pushes back, and the reviewers look again, until every one of them approves.
 
 ## What to expect
 
