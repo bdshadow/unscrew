@@ -1,4 +1,4 @@
-const MODEL_RANK = { sonnet: 1, opus: 2, fable: 3 }
+const MODEL_RANK = { haiku: 1, sonnet: 2, opus: 3, fable: 4 }
 
 const RANK_MODEL = Object.fromEntries(Object.entries(MODEL_RANK).map(([m, r]) => [r, m]))
 

@@ -38,7 +38,17 @@ export default suite({
       ok(r.status === 'failed' && /crashed with no progress/.test(r.reason || ''))
       ok(/broken reviewer spec/.test(r.action || '') && /\bA\b/.test(r.action || ''))
       ok((r.stuck || []).includes('A'), 'and `stuck` names it too, so the caller need not parse the prose to know who')
+      ok(!/model override/.test(r.action || ''), 'no override, so no model is blamed')
     },
+
+  'with a modelOverride, the repeated-crash action names that model as the likely cause': async () => {
+    const r = await runCompiledScript(
+      stubGlobals({ args: { ...LAUNCH, modelOverride: 'zz-not-a-model' }, reviewersSay: { default: { A: crash, B: crash } } })
+    )
+    ok(r.status === 'failed' && /crashed with no progress/.test(r.reason || ''))
+    ok(/model override `zz-not-a-model`/.test(r.action || ''), `action: ${r.action}`)
+    ok(/relaunch with a corrected `--model-override`/.test(r.action || ''), 'a resume would carry the same override')
+  },
 
   'gate rounds separated by a real review round do not bail, and the interspersed rounds actually reviewed': async () => {
     const alt = { reviewRounds: [] }

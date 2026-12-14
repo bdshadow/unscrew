@@ -28,7 +28,7 @@ async function runRound(run) {
       run,
       'review agents crashed with no progress for too many rounds',
       crashedReviewers,
-      repeatedCrashAction(crashedReviewers)
+      repeatedCrashAction(crashedReviewers, run.config.modelOverride)
     )
   }
   if (nothingButCrashesLeft) {
@@ -109,13 +109,17 @@ function restPassLabel(run, runAllReviewers) {
   return run.config.resume ? 'resumed' : 'initial'
 }
 
-function repeatedCrashAction(crashedReviewers) {
+function repeatedCrashAction(crashedReviewers, modelOverride) {
   if (!crashedReviewers.length) return undefined
   return (
     `${crashedReviewers.join(', ')} crashed on every attempt for several rounds — a repeated crash is usually ` +
     `a broken reviewer spec, not a transient failure. Inspect or remove ` +
     `${crashedReviewers.length > 1 ? 'those reviewers' : 'that reviewer'} from the review kind before resuming; ` +
-    `a blind resume hits the same wall.`
+    `a blind resume hits the same wall.` +
+    (modelOverride
+      ? ` Every agent ran on the model override \`${modelOverride}\` — if that name is wrong, relaunch with a ` +
+        `corrected \`--model-override\`: a resume carries the same override.`
+      : '')
   )
 }
 

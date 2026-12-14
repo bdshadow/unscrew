@@ -189,6 +189,7 @@ function launchSpec() {
       discovery: discoverySpec(),
       resume: { type: 'object', shape: RESUME_SHAPE },
       model: { enum: Models.choices() },
+      modelOverride: { type: 'nonEmptyString' },
       approvalGuidance: { type: 'nonEmptyString' },
       instructions: { type: 'nonEmptyString' },
       batching: { type: 'int', range: [1, MAX_BATCHING] },
@@ -228,6 +229,7 @@ function parseConfig(rawArgs) {
     instructions: (parsedArgs.instructions || '').trim() || resolved.spec.instructions,
     discovery: resolved.discovery,
     ceiling: parsedArgs.model || Models.DEFAULT,
+    modelOverride: parsedArgs.modelOverride?.trim(),
     defensesPath: parsedArgs.defensesPath.replace(/\/+$/, ''),
     resume,
     startRound: resume ? resume.fromRound : 1,
@@ -965,7 +967,7 @@ function callRelay(run, replyFile, ackFile, message, { isFirstPing, attempt }) {
     schema: RELAY_SCHEMA,
     phase: 'Wait for fixes',
     label: `r${run.round} handshake${attempt ? `-again${attempt}` : ''}`,
-    model: 'sonnet',
+    model: run.config.modelOverride || 'sonnet',
     agentType: 'general-purpose',
   })
 }
@@ -1444,18 +1446,18 @@ function settleAllSkipped(run, verdicts) {
 
 const Groups = {
   forItems(run, items) {
-    const { ceiling, batchMode, batching } = run.config
-    if (!items.length) return []
-    if (!batchMode) return items.map((item) => ({ model: Models.underCeiling(item.model, ceiling), items: [item] }))
+    const { ceiling, modelOverride, batchMode, batching } = run.config
+    const modelOf = (item) => modelOverride || Models.underCeiling(item.model, ceiling)
+    if (!batchMode) return items.map((item) => ({ model: modelOf(item), items: [item] }))
     const buckets = new Map()
     for (const item of items) {
-      const tier = Models.underCeiling(item.model, ceiling)
-      if (!buckets.has(tier)) buckets.set(tier, [])
-      buckets.get(tier).push(item)
+      const model = modelOf(item)
+      if (!buckets.has(model)) buckets.set(model, [])
+      buckets.get(model).push(item)
     }
     const groups = []
-    for (const [tier, bucket] of buckets) {
-      for (let i = 0; i < bucket.length; i += batching) groups.push({ model: tier, items: bucket.slice(i, i + batching) })
+    for (const [model, bucket] of buckets) {
+      for (let i = 0; i < bucket.length; i += batching) groups.push({ model, items: bucket.slice(i, i + batching) })
     }
     return groups
   },
@@ -1557,7 +1559,7 @@ function rulingsFrom(decisions) {
 
 // ---- review/models.js ---------------------------------------------------------------------------------------
 
-const MODEL_RANK = { sonnet: 1, opus: 2, fable: 3 }
+const MODEL_RANK = { haiku: 1, sonnet: 2, opus: 3, fable: 4 }
 
 const RANK_MODEL = Object.fromEntries(Object.entries(MODEL_RANK).map(([m, r]) => [r, m]))
 
@@ -1663,7 +1665,7 @@ async function runRound(run) {
       run,
       'review agents crashed with no progress for too many rounds',
       crashedReviewers,
-      repeatedCrashAction(crashedReviewers)
+      repeatedCrashAction(crashedReviewers, run.config.modelOverride)
     )
   }
   if (nothingButCrashesLeft) {
@@ -1744,13 +1746,17 @@ function restPassLabel(run, runAllReviewers) {
   return run.config.resume ? 'resumed' : 'initial'
 }
 
-function repeatedCrashAction(crashedReviewers) {
+function repeatedCrashAction(crashedReviewers, modelOverride) {
   if (!crashedReviewers.length) return undefined
   return (
     `${crashedReviewers.join(', ')} crashed on every attempt for several rounds — a repeated crash is usually ` +
     `a broken reviewer spec, not a transient failure. Inspect or remove ` +
     `${crashedReviewers.length > 1 ? 'those reviewers' : 'that reviewer'} from the review kind before resuming; ` +
-    `a blind resume hits the same wall.`
+    `a blind resume hits the same wall.` +
+    (modelOverride
+      ? ` Every agent ran on the model override \`${modelOverride}\` — if that name is wrong, relaunch with a ` +
+        `corrected \`--model-override\`: a resume carries the same override.`
+      : '')
   )
 }
 

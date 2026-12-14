@@ -9,6 +9,15 @@ export default suite({
     // hand-edited wrapper — and "" is not a model, a review kind or approval guidance.
     launchIsRefused({ model: '' }, /`model` must be one of.*got a blank string/),
 
+  'a blank modelOverride is refused rather than read as unset': () =>
+    launchIsRefused({ modelOverride: ' ' }, /`modelOverride` must be a non-empty string/),
+
+  'a bad model ceiling is rejected, not silently downgraded': () =>
+    launchIsRefused({ model: 'sonnett' }, /`model` must be one of "haiku", "sonnet", "opus", "fable", got a string/),
+
+  'a model ceiling in the wrong case is rejected rather than quietly accepted': () =>
+    launchIsRefused({ model: 'Opus' }, /`model` must be one of "haiku", "sonnet", "opus", "fable"/),
+
   'an unknown launch arg is rejected': () =>
     launchIsRefused({ newDefenses: [] }, /unknown field\(s\) `newDefenses` in the launch args/),
 
@@ -41,12 +50,6 @@ export default suite({
 
   'maxWaitMinutes is not a dial, so passing one is rejected as unknown': () =>
     launchIsRefused({ maxWaitMinutes: 18 }, /unknown field\(s\) `maxWaitMinutes` in the launch args/),
-
-  'a bad model ceiling is rejected, not silently downgraded': () =>
-    launchIsRefused({ model: 'sonnett' }, /`model` must be one of "sonnet", "opus", "fable", got a string/),
-
-  'a model ceiling in the wrong case is rejected rather than quietly accepted': () =>
-    launchIsRefused({ model: 'Opus' }, /`model` must be one of "sonnet", "opus", "fable"/),
 
   'a callerAgent SendMessage would not accept is rejected': () =>
     // It is interpolated into the relay prompt as the `to`, and a name outside this set is one no
